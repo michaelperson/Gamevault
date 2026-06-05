@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameVault</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>GameVault</h1>
+        <div class="header-controls">
+            <button class="btn-favoris-view" id="btn-favoris">Mes favoris</button>
+            <button class="btn-dark-toggle" id="btn-dark">Mode sombre</button>
+            <input type="text" id="search" placeholder="Rechercher un jeu...">
+        </div>
+    </header>
+
+    <main>
+
+        <div id="toolbar">
+            <nav id="filters">
+                <button class="filter-btn active" data-platform="tous">Tous</button>
+                <button class="filter-btn" data-platform="PC">PC</button>
+                <button class="filter-btn" data-platform="PlayStation">PlayStation</button>
+                <button class="filter-btn" data-platform="Nintendo Switch">Nintendo Switch</button>
+                <button class="filter-btn" data-platform="Xbox">Xbox</button>
+            </nav>
+            <select class="sort-select" id="sort-select">
+                <option value="rating-desc">Note (meilleure en premier)</option>
+                <option value="year-desc">Annee (plus recent en premier)</option>
+                <option value="title-asc">Titre (A &rarr; Z)</option>
+            </select>
+        </div>
+
+        <p id="results-count"></p>
+
+        <div id="games-grid"></div>
+
+    </main>
+
+    <!-- Modal de detail -->
+    <div class="modal-overlay hidden" id="modal">
+        <div class="modal-box">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div class="modal-cover" id="modal-cover"></div>
+            <h2 class="modal-title" id="modal-title"></h2>
+            <p class="modal-meta" id="modal-meta"></p>
+            <p class="modal-rating" id="modal-rating"></p>
+            <p class="modal-description" id="modal-description"></p>
+            <button class="btn-favorite modal-fav-btn" id="modal-fav-btn"></button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

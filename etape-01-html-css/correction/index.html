@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameVault</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>GameVault</h1>
+        <div class="header-controls">
+            <input type="text" id="search" placeholder="Rechercher un jeu...">
+        </div>
+    </header>
+
+    <main>
+        <nav id="filters">
+            <button class="filter-btn active" data-platform="tous">Tous</button>
+            <button class="filter-btn" data-platform="PC">PC</button>
+            <button class="filter-btn" data-platform="PlayStation">PlayStation</button>
+            <button class="filter-btn" data-platform="Nintendo Switch">Nintendo Switch</button>
+            <button class="filter-btn" data-platform="Xbox">Xbox</button>
+        </nav>
+
+        <!-- Cartes codees en dur pour l etape 1. Elles seront generees dynamiquement a l etape 2. -->
+        <div id="games-grid">
+
+            <article class="game-card">
+                <div class="game-cover">&#9876;&#65039;</div>
+                <h2 class="game-title">God of War</h2>
+                <p class="game-genre">Action-Aventure</p>
+                <p class="game-platform">PlayStation &bull; 2018</p>
+                <p class="game-rating">9.5 <span>/ 10</span></p>
+                <button class="btn-favorite">Ajouter aux favoris</button>
+            </article>
+
+            <article class="game-card">
+                <div class="game-cover">&#9935;&#65039;</div>
+                <h2 class="game-title">Minecraft</h2>
+                <p class="game-genre">Simulation</p>
+                <p class="game-platform">PC &bull; 2011</p>
+                <p class="game-rating">9.0 <span>/ 10</span></p>
+                <button class="btn-favorite">Ajouter aux favoris</button>
+            </article>
+
+            <article class="game-card">
+                <div class="game-cover">&#11044;</div>
+                <h2 class="game-title">Elden Ring</h2>
+                <p class="game-genre">Action-RPG</p>
+                <p class="game-platform">PC &bull; 2022</p>
+                <p class="game-rating">9.8 <span>/ 10</span></p>
+                <button class="btn-favorite">Ajouter aux favoris</button>
+            </article>
+
+        </div>
+    </main>
+
+</body>
+</html>

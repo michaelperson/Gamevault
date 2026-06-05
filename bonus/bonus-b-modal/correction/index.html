@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameVault</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>GameVault</h1>
+        <div class="header-controls">
+            <button class="btn-favoris-view" id="btn-favoris">Mes favoris</button>
+            <input type="text" id="search" placeholder="Rechercher un jeu...">
+        </div>
+    </header>
+
+    <main>
+        <nav id="filters">
+            <button class="filter-btn active" data-platform="tous">Tous</button>
+            <button class="filter-btn" data-platform="PC">PC</button>
+            <button class="filter-btn" data-platform="PlayStation">PlayStation</button>
+            <button class="filter-btn" data-platform="Nintendo Switch">Nintendo Switch</button>
+            <button class="filter-btn" data-platform="Xbox">Xbox</button>
+        </nav>
+
+        <div id="games-grid"></div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+<!-- Modal -->
+<div class="modal-overlay hidden" id="modal">
+    <div class="modal-box">
+        <button class="modal-close" id="modal-close">&times;</button>
+        <div class="modal-cover" id="modal-cover"></div>
+        <h2 class="modal-title" id="modal-title"></h2>
+        <p class="modal-meta" id="modal-meta"></p>
+        <p class="modal-rating" id="modal-rating"></p>
+        <p class="modal-description" id="modal-description"></p>
+    </div>
+</div>

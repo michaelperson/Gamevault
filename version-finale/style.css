@@ -1,0 +1,397 @@
+/* ============================================================
+   GameVault -- Version finale
+   Toutes les fonctionnalites combinees.
+   ============================================================ */
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* --- Variables (theme clair par defaut) --- */
+:root {
+    --primary:     #1a1a2e;
+    --accent:      #0f3460;
+    --highlight:   #e94560;
+    --bg:          #f0f2f5;
+    --card-bg:     #ffffff;
+    --text:        #1a1a2e;
+    --muted:       #888888;
+    --border:      #e0e0e0;
+    --shadow-sm:   0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-lg:   0 12px 28px rgba(0, 0, 0, 0.15);
+    --radius:      12px;
+    --transition:  0.22s ease;
+}
+
+/* --- Theme sombre --- */
+body.dark-mode {
+    --bg:        #0d0d1a;
+    --card-bg:   #1a1a2e;
+    --text:      #eaeaea;
+    --muted:     #aaaaaa;
+    --border:    #2a2a45;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.6);
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background var(--transition), color var(--transition);
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+header {
+    background: var(--primary);
+    color: #eaeaea;
+    padding: 1.1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+header h1 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+#search {
+    padding: 0.42rem 1rem;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    width: 230px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.94);
+    color: #1a1a2e;
+    transition: border-color var(--transition);
+}
+
+#search:focus {
+    border-color: var(--highlight);
+}
+
+/* Bouton favoris dans le header */
+.btn-favoris-view {
+    padding: 0.38rem 0.9rem;
+    border: 2px solid var(--highlight);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--highlight);
+    cursor: pointer;
+    font-size: 0.83rem;
+    font-weight: 600;
+    transition: background var(--transition), color var(--transition);
+    white-space: nowrap;
+}
+
+.btn-favoris-view:hover,
+.btn-favoris-view.active {
+    background: var(--highlight);
+    color: #fff;
+}
+
+/* Bouton mode sombre */
+.btn-dark-toggle {
+    padding: 0.38rem 0.9rem;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    background: transparent;
+    color: #eaeaea;
+    cursor: pointer;
+    font-size: 0.83rem;
+    font-weight: 600;
+    transition: background var(--transition);
+    white-space: nowrap;
+}
+
+.btn-dark-toggle:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* ── Main ───────────────────────────────────────────────── */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* ── Toolbar (filtres + tri sur la meme ligne) ──────────── */
+#toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+}
+
+#filters {
+    display: flex;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 0.38rem 1.1rem;
+    border: 2px solid var(--accent);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--accent);
+    cursor: pointer;
+    font-size: 0.83rem;
+    font-weight: 600;
+    transition: background var(--transition), color var(--transition);
+    white-space: nowrap;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--accent);
+    color: #fff;
+}
+
+.sort-select {
+    padding: 0.38rem 0.85rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text);
+    font-size: 0.83rem;
+    cursor: pointer;
+    outline: none;
+    transition: border-color var(--transition), background var(--transition), color var(--transition);
+}
+
+.sort-select:focus {
+    border-color: var(--accent);
+}
+
+/* ── Compteur ───────────────────────────────────────────── */
+#results-count {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+    font-style: italic;
+    min-height: 1.2em;
+}
+
+/* ── Grille ─────────────────────────────────────────────── */
+#games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 1.4rem;
+}
+
+/* ── Carte ──────────────────────────────────────────────── */
+.game-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1.35rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition),
+                background var(--transition);
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+    cursor: pointer;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.game-cover {
+    font-size: 2.8rem;
+    text-align: center;
+    line-height: 1;
+    margin-bottom: 0.35rem;
+}
+
+.game-title {
+    font-size: 0.97rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+}
+
+.game-genre {
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.game-platform {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.game-rating {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--highlight);
+    margin-top: 0.2rem;
+}
+
+.game-rating span {
+    font-size: 0.73rem;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+/* Bouton favori sur les cartes */
+.btn-favorite {
+    margin-top: auto;
+    padding: 0.38rem 0.85rem;
+    border: 2px solid var(--highlight);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--highlight);
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: background var(--transition), color var(--transition);
+    align-self: flex-start;
+}
+
+.btn-favorite:hover,
+.btn-favorite.active {
+    background: var(--highlight);
+    color: #fff;
+}
+
+/* ── Aucun resultat ─────────────────────────────────────── */
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--muted);
+    font-size: 1rem;
+}
+
+/* ── Animation d entree (Bonus D) ───────────────────────── */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0);    }
+}
+
+.game-card.animate {
+    animation: fadeInUp 0.32s ease both;
+}
+
+/* ── Modal (Bonus B) ────────────────────────────────────── */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 1rem;
+    backdrop-filter: blur(3px);
+}
+
+.modal-overlay.hidden {
+    display: none;
+}
+
+.modal-box {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 460px;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    transition: background var(--transition);
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--muted);
+    line-height: 1;
+    transition: color var(--transition);
+}
+
+.modal-close:hover {
+    color: var(--highlight);
+}
+
+.modal-cover {
+    font-size: 4rem;
+    text-align: center;
+    margin-bottom: 0.9rem;
+}
+
+.modal-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+}
+
+.modal-meta {
+    font-size: 0.83rem;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+}
+
+.modal-rating {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--highlight);
+    margin-bottom: 0.9rem;
+    line-height: 1;
+}
+
+.modal-rating::after {
+    content: ' / 10';
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.modal-description {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--text);
+    margin-bottom: 1.2rem;
+}
+
+.modal-fav-btn {
+    margin-top: 0;
+    align-self: unset;
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    padding: 0.55rem 1rem;
+}

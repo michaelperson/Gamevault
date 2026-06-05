@@ -1,0 +1,152 @@
+[
+  {
+    "id": 1,
+    "title": "The Legend of Zelda: Breath of the Wild",
+    "genre": "Action-Aventure",
+    "platform": "Nintendo Switch",
+    "rating": 9.7,
+    "year": 2017,
+    "cover": "🗡️",
+    "description": "Explorez un monde ouvert immense, resolvez des puzzles et affrontez Calamity Ganon dans cette aventure epique."
+  },
+  {
+    "id": 2,
+    "title": "Hollow Knight",
+    "genre": "Metroidvania",
+    "platform": "PC",
+    "rating": 9.4,
+    "year": 2017,
+    "cover": "🐛",
+    "description": "Un metroidvania sombre et poetique dans le royaume souterrain de Hallownest. Un chef-d oeuvre inde."
+  },
+  {
+    "id": 3,
+    "title": "God of War",
+    "genre": "Action-Aventure",
+    "platform": "PlayStation",
+    "rating": 9.5,
+    "year": 2018,
+    "cover": "⚔️",
+    "description": "Kratos et son fils Atreus traversent les royaumes nordiques. Un chef-d oeuvre narratif et technique."
+  },
+  {
+    "id": 4,
+    "title": "Hades",
+    "genre": "Roguelite",
+    "platform": "PC",
+    "rating": 9.3,
+    "year": 2020,
+    "cover": "🔱",
+    "description": "Fuyez les Enfers encore et encore dans ce roguelite aux dialogues brillants et au gameplay addictif."
+  },
+  {
+    "id": 5,
+    "title": "Stardew Valley",
+    "genre": "Simulation",
+    "platform": "PC",
+    "rating": 9.0,
+    "year": 2016,
+    "cover": "🌾",
+    "description": "Quittez la ville pour gerer votre ferme, vous faire des amis et explorer des mines mysterieuses."
+  },
+  {
+    "id": 6,
+    "title": "Celeste",
+    "genre": "Plateforme",
+    "platform": "PC",
+    "rating": 9.2,
+    "year": 2018,
+    "cover": "🏔️",
+    "description": "Aidez Madeline a gravir la montagne Celeste tout en affrontant ses propres demons interieurs."
+  },
+  {
+    "id": 7,
+    "title": "Cyberpunk 2077",
+    "genre": "RPG",
+    "platform": "PC",
+    "rating": 8.8,
+    "year": 2023,
+    "cover": "🤖",
+    "description": "Devenez V dans la megalopole dystopique de Night City. Une renaissance remarquable apres un lancement chaotique."
+  },
+  {
+    "id": 8,
+    "title": "Animal Crossing: New Horizons",
+    "genre": "Simulation",
+    "platform": "Nintendo Switch",
+    "rating": 8.9,
+    "year": 2020,
+    "cover": "🏝️",
+    "description": "Construisez votre ile paradisiaque, decorez-la et accueillez de mignons voisins animaux."
+  },
+  {
+    "id": 9,
+    "title": "Dark Souls III",
+    "genre": "Action-RPG",
+    "platform": "PC",
+    "rating": 9.1,
+    "year": 2016,
+    "cover": "💀",
+    "description": "Mourez, apprenez, recommencez. Le Soulslike par excellence -- brutal, juste et inoubliable."
+  },
+  {
+    "id": 10,
+    "title": "Disco Elysium",
+    "genre": "RPG",
+    "platform": "PC",
+    "rating": 9.6,
+    "year": 2019,
+    "cover": "🕵️",
+    "description": "Incarnez un detective amnesique dans une ville en crise politique. Brillant, unique, litteraire."
+  },
+  {
+    "id": 11,
+    "title": "Ori and the Will of the Wisps",
+    "genre": "Metroidvania",
+    "platform": "Xbox",
+    "rating": 9.0,
+    "year": 2020,
+    "cover": "✨",
+    "description": "Un metroidvania visuellement splendide avec une bande-son envoutante et un gameplay precis."
+  },
+  {
+    "id": 12,
+    "title": "Elden Ring",
+    "genre": "Action-RPG",
+    "platform": "PC",
+    "rating": 9.8,
+    "year": 2022,
+    "cover": "🌑",
+    "description": "FromSoftware rencontre George R.R. Martin dans un monde ouvert monumental. Le jeu de la decennie."
+  },
+  {
+    "id": 13,
+    "title": "Minecraft",
+    "genre": "Simulation",
+    "platform": "PC",
+    "rating": 9.0,
+    "year": 2011,
+    "cover": "⛏️",
+    "description": "Construisez, survivez, explorez. Le bac a sable ultime qui a redefini le jeu video."
+  },
+  {
+    "id": 14,
+    "title": "Cuphead",
+    "genre": "Plateforme",
+    "platform": "PC",
+    "rating": 8.7,
+    "year": 2017,
+    "cover": "☕",
+    "description": "Un run-and-gun aux graphismes annees 30 brutalement difficile mais visuellement epoustouflant."
+  },
+  {
+    "id": 15,
+    "title": "Spider-Man 2",
+    "genre": "Action-Aventure",
+    "platform": "PlayStation",
+    "rating": 9.3,
+    "year": 2023,
+    "cover": "🕷️",
+    "description": "Miles et Peter affrontent Venom dans une New York magnifique. La reference du jeu de super-heros."
+  }
+]
